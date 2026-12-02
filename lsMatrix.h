@@ -492,7 +492,7 @@ namespace ls {
     template<class T>
     Matrix<T>::Matrix(std::initializer_list<std::initializer_list<T>> matrix)
             : _Array(nullptr){ // note: do not assign _Rows or _Cols in initializer list --> seg fault.
-        resize(matrix.size(), (*matrix.begin()).size());
+        resize(matrix.size(), matrix.size() == 0 ? 0 : matrix.begin()->size());
         for (int row = 0; row < _Rows; row++) {
             const std::initializer_list<T> &r = matrix.begin()[row];
             for (int col = 0; col < _Cols; col++) {
@@ -504,7 +504,7 @@ namespace ls {
     template<class T>
     Matrix<T>::Matrix(std::vector<std::vector<T>> matrix)
             : _Array(nullptr) { // note: do not assign _Rows or _Cols in initializer list --> seg fault.
-        resize(matrix.size(), (*matrix.begin()).size());
+        resize(matrix.size(), matrix.empty() ? 0 : matrix.front().size());
         for (unsigned int row = 0; row < matrix.size(); row++) {
             for (unsigned int col = 0; col < matrix[row].size(); col++) {
                 _Array[row * _Cols + col] = matrix[row][col];
